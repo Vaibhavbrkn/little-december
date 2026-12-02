@@ -1,0 +1,75 @@
+/* Little December: shared look for the village and every day's moment */
+:root{
+  --night:#0e1830; --night2:#16244a; --dusk:#2a3a6b; --snow:#f5f2ec; --cream:#f8eed9; --paper:#fbf6ea;
+  --gold:#e3c37a; --gold2:#f6dc9a; --gold3:#b8914a; --berry:#b3283b; --berry2:#d9485a; --pine:#2f5d50; --pine2:#4f8a73;
+  --ink:#23180f; --cue:#ffd84a;
+  --serif:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans:"Nunito", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --top:env(safe-area-inset-top, 0px); --bot:env(safe-area-inset-bottom, 0px);
+}
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body{ margin:0; height:100%; background:#070d1d; overflow:hidden; overscroll-behavior:none; }
+body{ font:16px/1.45 var(--sans); color:var(--snow); -webkit-font-smoothing:antialiased; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+button{ font:inherit; color:inherit; border:0; background:none; padding:0; cursor:pointer; touch-action:manipulation; }
+img{ -webkit-user-drag:none; user-select:none; pointer-events:none; }
+[hidden]{ display:none !important; }
+
+#stage{ position:relative; margin:0 auto; width:100%; max-width:520px; height:100%; height:100dvh; overflow:hidden; background:var(--night); isolation:isolate; }
+#fx{ position:absolute; inset:0; width:100%; height:100%; z-index:90; pointer-events:none; }
+
+/* the big friendly button */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 26px; border-radius:99px;
+  background:linear-gradient(180deg, #f8e2a6, #e3c37a 55%, #c9a35a); color:#2a1c06; font:800 17px/1 var(--sans); letter-spacing:.2px;
+  box-shadow:0 8px 22px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(120,80,20,.35); transition:transform .15s, opacity .3s; }
+.btn:active{ transform:scale(.96); }
+.btn.ghost{ background:rgba(255,255,255,.1); color:var(--snow); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35); }
+.btn.wait{ opacity:.55; }
+
+/* the yellow cue pill with its pointing hand */
+#coach{ position:absolute; z-index:95; left:0; top:0; display:flex; flex-direction:column; align-items:center; pointer-events:none;
+  opacity:0; visibility:hidden; transition:opacity .2s, visibility 0s .2s; }
+#coach.on{ opacity:1; visibility:visible; transition:opacity .25s; }
+#coach.above{ flex-direction:column-reverse; }
+#coachHand{ height:38px; font-size:32px; line-height:38px; filter:drop-shadow(0 3px 5px rgba(0,0,0,.45)); animation:chU .9s ease-in-out infinite; }
+#coach.above #coachHand{ animation-name:chD; }
+#coachLbl{ padding:9px 16px; border-radius:99px; background:var(--cue); color:#1d1600; font:800 15px/1.25 var(--sans); white-space:nowrap;
+  box-shadow:0 6px 18px rgba(0,0,0,.35); }
+@keyframes chU{ 50%{ transform:translateY(-7px); } }
+@keyframes chD{ 50%{ transform:translateY(7px); } }
+
+#toast{ position:absolute; z-index:99; left:50%; top:calc(64px + var(--top)); width:max-content; max-width:88%; padding:11px 17px; border-radius:17px;
+  background:rgba(14,22,44,.92); color:var(--snow); font:700 14.5px/1.35 var(--sans); text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.4);
+  opacity:0; transform:translate(-50%,-8px); transition:opacity .3s, transform .3s; pointer-events:none; }
+#toast.on{ opacity:1; transform:translate(-50%,0); }
+
+/* ---------- a day's moment: a full-screen layer with a slim top bar ---------- */
+.moment{ position:absolute; inset:0; z-index:40; overflow:hidden; background:var(--night); }
+.mbar{ position:absolute; z-index:60; left:0; right:0; top:0; height:calc(56px + var(--top)); padding:calc(8px + var(--top)) 12px 0;
+  display:flex; align-items:center; gap:10px; pointer-events:none;
+  background:linear-gradient(180deg, rgba(8,13,28,.55), rgba(8,13,28,0)); }
+.mback{ pointer-events:auto; height:38px; padding:0 14px 0 10px; border-radius:99px; background:rgba(10,16,34,.55); color:var(--snow);
+  font:800 14px/1 var(--sans); display:flex; align-items:center; gap:4px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+.mback b{ font-size:20px; line-height:1; margin-top:-2px; }
+.mtitle{ flex:1; text-align:right; font:600 13px/1.2 var(--serif); letter-spacing:.3px; color:rgba(255,246,222,.92); text-shadow:0 1px 6px rgba(0,0,0,.5); }
+.mtitle i{ display:block; font:800 10.5px/1 var(--sans); letter-spacing:1.6px; text-transform:uppercase; color:var(--gold2); font-style:normal; margin-bottom:3px; }
+
+/* ---------- the end card every moment finishes with ---------- */
+.endcard{ position:absolute; z-index:70; left:0; right:0; bottom:0; padding:34px 22px calc(22px + var(--bot)); display:flex; flex-direction:column; gap:10px;
+  background:linear-gradient(180deg, rgba(10,16,34,0), rgba(10,16,34,.88) 34px, rgba(10,16,34,.96)); max-height:78%; overflow-y:auto;
+  -webkit-mask-image:linear-gradient(transparent, #000 30px); mask-image:linear-gradient(transparent, #000 30px);
+  opacity:0; transform:translateY(24px); transition:opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1); }
+.endcard.on{ opacity:1; transform:none; }
+.endcard p{ margin:0; font:400 17px/1.45 var(--serif); color:var(--cream); opacity:0; transform:translateY(8px); transition:opacity .7s, transform .7s; }
+.endcard p.first{ font:600 22px/1.25 var(--serif); color:#fff4d6; }
+.endcard p.on{ opacity:1; transform:none; }
+.endcard .tmrw{ margin-top:6px; font:italic 500 16px/1.4 var(--serif); color:var(--gold2); }
+.endcard .btn{ align-self:center; margin-top:10px; opacity:0; transition:opacity .6s, transform .15s; }
+.endcard .btn.on{ opacity:1; }
+.endcard .more{ align-self:center; font:800 12px/1 var(--sans); letter-spacing:1.4px; text-transform:uppercase; color:rgba(255,255,255,.5); padding:8px; }
+@media (max-height:700px){
+  .endcard{ gap:8px; padding-top:30px; }
+  .endcard p{ font-size:15.5px; line-height:1.4; }
+  .endcard p.first{ font-size:20px; }
+  .endcard .tmrw{ font-size:15px; margin-top:4px; }
+  .endcard .btn{ margin-top:6px; }
+}
