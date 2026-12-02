@@ -5,7 +5,7 @@
    opens the day's moment (lib/host.js). */
 const K = window.KIT;
 const { $, $$, el, rnd, pick, clamp, lerp } = K;
-const VER = "2";
+const VER = "3";
 const P = new URLSearchParams(location.search);
 if (P.has("reset")){ try { localStorage.removeItem("ld:v1"); localStorage.removeItem("ld:k"); } catch (e) {} }
 const stage = $("#stage"), world = $("#world"), land = $("#land");
