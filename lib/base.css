@@ -65,6 +65,11 @@ img{ -webkit-user-drag:none; user-select:none; pointer-events:none; }
 .endcard .tmrw{ margin-top:6px; font:italic 500 16px/1.4 var(--serif); color:var(--gold2); }
 .endcard .btn{ align-self:center; margin-top:10px; opacity:0; transition:opacity .6s, transform .15s; }
 .endcard .btn.on{ opacity:1; }
+.endcard .btn .hand{ display:none; margin-right:8px; }
+.endcard .btn.cued{ background:var(--cue); color:#2b2100; animation:ecPulse 1.8s ease-in-out infinite; }
+.endcard .btn.cued .hand{ display:inline-block; animation:ecPoint 1.8s ease-in-out infinite; }
+@keyframes ecPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(255,216,74,.55), 0 8px 22px rgba(0,0,0,.35); } 50%{ box-shadow:0 0 0 10px rgba(255,216,74,0), 0 8px 22px rgba(0,0,0,.35); } }
+@keyframes ecPoint{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(4px); } }
 .endcard .more{ align-self:center; font:800 12px/1 var(--sans); letter-spacing:1.4px; text-transform:uppercase; color:rgba(255,255,255,.5); padding:8px; }
 @media (max-height:700px){
   .endcard{ gap:8px; padding-top:30px; }
